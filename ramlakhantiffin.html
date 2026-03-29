@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Ram & Lakhan Tiffin Center · Indore</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Ghar jaisa swad har roz – Indore's most trusted tiffin service. Breakfast, Lunch, Dinner, Monthly Plans by Ram & Lakhan.">
+  <meta name="keywords" content="tiffin service Indore, Indori Poha, Dal Bafla, monthly tiffin, home food Indore">
+  <meta name="author" content="Ram & Lakhan Tiffin Center">
+  <!-- Google Fonts + Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: #fefcf5;  /* soft cream */
+      color: #2d2d2d;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* =====  scroll reveal base ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform, opacity;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-zoom {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-zoom.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ===== container & utility ===== */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #b1622c, #d4a13e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 4px;
+      background: linear-gradient(90deg, #f4b942, #3f7842);
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    /* ===== top social bar ===== */
+    .top-bar {
+      background: linear-gradient(90deg, #1f4d2b, #b86f2b);
+      color: white;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .social-icons i {
+      margin-right: 18px;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .social-icons i:hover {
+      color: #ffd966;
+      transform: translateY(-2px);
+    }
+    .location i {
+      margin-right: 6px;
+      color: #f9e074;
+    }
+
+    /* ===== header / sticky ===== */
+    header {
+      background: rgba(255, 248, 235, 0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      padding: 12px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-main {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #c96f2b, #367a40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .logo-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #ac6f3c;
+      font-weight: 500;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: #2e4b2c;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-menu a:hover {
+      color: #c1661e;
+      border-bottom-color: #c1661e;
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #2b4e2b;
+    }
+    #menu-toggle {
+      display: none;
+    }
+
+    /* ===== marquee ===== */
+    .marquee-section {
+      background: #fff3e0;
+      padding: 12px 0;
+      border-top: 2px dashed #c0a56b;
+      border-bottom: 2px dashed #c0a56b;
+      font-weight: 600;
+      color: #4b3a1e;
+    }
+    .marquee-content {
+      display: flex;
+      animation: scrollMarquee 25s linear infinite;
+      width: fit-content;
+    }
+    .marquee-content span {
+      white-space: nowrap;
+      padding-right: 50px;
+      font-size: 1.2rem;
+    }
+    .marquee-content i {
+      margin: 0 12px;
+      color: #e0682b;
+    }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== hero ===== */
+    .hero {
+      min-height: 85vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 40px;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+    .hero .typewriter {
+      font-size: 2.2rem;
+      font-weight: 500;
+      min-height: 3.5rem;
+      color: #ffecaa;
+    }
+    .hero-buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      background: white;
+      color: #2c4b2c;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 12px 20px -12px rgba(0,0,0,0.4);
+      font-size: 1.1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #f4a950;
+      color: #1e3a1e;
+    }
+    .btn-primary:hover {
+      background: #ffbb6e;
+      transform: scale(1.05);
+      box-shadow: 0 0 18px #fbc87b;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover {
+      background: white;
+      color: #1f4d2b;
+    }
+
+    /* ===== category cards ===== */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 25px;
+      margin: 60px 0;
+    }
+    .cat-card {
+      background: white;
+      padding: 28px 15px;
+      text-align: center;
+      border-radius: 40px 20px 40px 20px;
+      box-shadow: 0 20px 30px -10px rgba(172, 122, 56, 0.2);
+      transition: 0.4s;
+      cursor: pointer;
+      border: 1px solid #fbe3b9;
+    }
+    .cat-card i {
+      font-size: 3rem;
+      background: linear-gradient(45deg, #c06f2a, #56944b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .cat-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 3px solid #ffd966;
+    }
+    .cat-card:hover {
+      transform: translateY(-14px) rotate(1deg);
+      box-shadow: 0 30px 35px -8px #c09c60;
+    }
+
+    /* ===== food grid ===== */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 180px));
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .food-item {
+      background: #ffffffd9;
+      backdrop-filter: blur(4px);
+      padding: 14px 8px;
+      border-radius: 25px;
+      text-align: center;
+      font-weight: 600;
+      color: #3a2f1c;
+      box-shadow: 0 10px 16px #e7d6b8;
+      transition: 0.2s;
+      border: 1px solid #f1d38b;
+    }
+    .food-item:hover {
+      background: #fff6dd;
+      transform: scale(1.03);
+    }
+
+    /* ===== pricing cards ===== */
+    .plan-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+    }
+    .plan-card {
+      background: white;
+      border-radius: 35px 35px 35px 0;
+      padding: 30px 18px;
+      box-shadow: 0 30px 30px -15px rgba(166, 121, 42, 0.3);
+      transition: all 0.3s;
+      border-top: 7px solid #eaac5d;
+    }
+    .plan-card:hover {
+      transform: scale(1.02) translateY(-10px);
+      box-shadow: 0 30px 40px -10px #c69446;
+    }
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #226622;
+    }
+
+    /* ===== reviews slider ===== */
+    .slider-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 40px auto;
+      overflow: hidden;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+    .review-card {
+      flex: 0 0 100%;
+      padding: 30px 40px;
+      background: white;
+      border-radius: 40px;
+      box-shadow: 0 10px 30px #efdbb5;
+      margin: 0 10px;
+      text-align: center;
+    }
+    .stars i {
+      color: #f4b342;
+      margin: 0 2px;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #f8cf8b;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .prev { left: 0; }
+    .next { right: 0; }
+
+    /* ===== chef ===== */
+    .chef-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: #f6ead9;
+      border-radius: 70px 20px 70px 20px;
+      padding: 40px;
+      align-items: center;
+    }
+    .chef-img {
+      flex: 1 1 250px;
+      text-align: center;
+    }
+    .chef-img img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 8px solid #d7b15d;
+    }
+    .chef-bio {
+      flex: 2 1 300px;
+    }
+
+    /* ===== contact form & map ===== */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .contact-info, .contact-form {
+      flex: 1 1 300px;
+      background: #fef8ea;
+      padding: 30px;
+      border-radius: 35px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 2px solid #eed7a7;
+      border-radius: 50px;
+    }
+    .map-container {
+      margin-top: 30px;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+
+    /* ===== floating buttons ===== */
+    .float-call, .float-whatsapp {
+      position: fixed;
+      left: 20px;
+      bottom: 30px;
+      background: #1f7b3e;
+      color: white;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 10px 20px #2e7d3299;
+      z-index: 999;
+      animation: pulse 1.8s infinite;
+      transition: 0.2s;
+    }
+    .float-whatsapp {
+      left: auto;
+      right: 20px;
+      background: #25d366;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 #eba34b; }
+      70% { box-shadow: 0 0 0 15px rgba(255, 193, 7, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    }
+
+    /* ===== footer ===== */
+    footer {
+      background: #2b4020;
+      color: #f2e3c6;
+      padding: 50px 0 20px;
+      margin-top: 60px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 30px;
+    }
+    .back-to-top {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .back-to-top a {
+      color: #ffc107;
+      font-size: 2rem;
+    }
+
+    /* ===== responsive ===== */
+    @media (max-width: 900px) {
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fef7e9;
+        padding: 20px;
+        border-radius: 30px;
+        margin-top: 20px;
+      }
+      .hamburger {
+        display: block;
+      }
+      #menu-toggle:checked + .hamburger + .nav-menu {
+        display: flex;
+      }
+      .hero h1 { font-size: 3rem; }
+    }
+    @media (max-width: 480px) {
+      .top-bar { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- top social bar -->
+  <div class="top-bar">
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-whatsapp"></i>
+      <i class="fab fa-youtube"></i>
+      <i class="fas fa-map-marker-alt"></i>
+      <i class="fas fa-phone-alt"></i>
+    </div>
+    <div class="location"><i class="fas fa-map-pin"></i> Indore, Madhya Pradesh</div>
+  </div>
+
+  <!-- sticky header -->
+  <header>
+    <div class="logo-area">
+      <span class="logo-main">Ram & Lakhan</span>
+      <span class="logo-tagline">Aapka Bharosha, Hamara Swad</span>
+    </div>
+    <input type="checkbox" id="menu-toggle" style="display:none;">
+    <label for="menu-toggle" class="hamburger">☘️</label>
+    <nav class="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#breakfast">Breakfast</a>
+      <a href="#lunch">Lunch</a>
+      <a href="#dinner">Dinner</a>
+      <a href="#plans">Monthly Plans</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#chef">Chef</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- marquee section -->
+  <div class="marquee-section">
+    <div class="marquee-content">
+      <span><i class="fas fa-pepper-hot"></i> 🔥 Today Special: Dal Bafla with Pure Ghee</span>
+      <span><i class="fas fa-mug-hot"></i> 🥘 Special Indori Poha + Jalebi</span>
+      <span><i class="fas fa-bowl-food"></i> 🍛 Fresh Homemade Thali Available</span>
+      <span><i class="fas fa-truck"></i> 🚚 Free Delivery on Monthly Plans</span>
+      <!-- duplicate for seamless loop -->
+      <span><i class="fas fa-pepper-hot"></i> 🔥 Today Special: Dal Bafla with Pure Ghee</span>
+      <span><i class="fas fa-mug-hot"></i> 🥘 Special Indori Poha + Jalebi</span>
+      <span><i class="fas fa-bowl-food"></i> 🍛 Fresh Homemade Thali Available</span>
+      <span><i class="fas fa-truck"></i> 🚚 Free Delivery on Monthly Plans</span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <section class="hero" id="home">
+    <div class="hero-content container">
+      <h1 class="reveal">Ghar Jaisa Swad, <br>Har Roz</h1>
+      <!-- <div class="typewriter" id="typing"></div> -->
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">View Menu</a>
+        <a href="#" class="btn btn-outline">Order Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- category section -->
+  <div class="container" id="breakfast">
+    <h2 class="section-title reveal">Our Flavours</h2>
+    <div class="category-grid reveal-zoom">
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=100&h=100&fit=crop" alt="breakfast"><br>Breakfast</div>
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&h=100&fit=crop" alt="lunch"><br>Lunch</div>
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=100&h=100&fit=crop" alt="dinner"><br>Dinner</div>
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&h=100&fit=crop" alt="drinks"><br>Soft Drinks</div>
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&h=100&fit=crop" alt="fast food"><br>Fast Food</div>
+      <div class="cat-card"><img src="https://images.unsplash.com/photo-1626132596837-8c9c7f6711eb?w=100&h=100&fit=crop" alt="indori"><br>Indori Dishes</div>
+    </div>
+  </div>
+
+  <!-- Paratha varieties -->
+  <div class="container" id="lunch">
+    <h2 class="section-title reveal">Paratha Varieties (15+)</h2>
+    <div class="food-grid">
+      <div class="food-item">Aloo Paratha</div><div class="food-item">Gobi Paratha</div><div class="food-item">Paneer Paratha</div>
+      <div class="food-item">Methi Paratha</div><div class="food-item">Pyaz Paratha</div><div class="food-item">Sev Paratha</div>
+      <div class="food-item">Mix Veg Paratha</div><div class="food-item">Cheese Paratha</div><div class="food-item">Palak Paratha</div>
+      <div class="food-item">Lachha Paratha</div><div class="food-item">Tandoori Roti</div><div class="food-item">Butter Naan</div>
+      <div class="food-item">Missi Roti</div><div class="food-item">Bajra Roti</div><div class="food-item">Makke ki Roti</div>
+    </div>
+  </div>
+
+  <!-- Indori specials -->
+  <div class="container" id="dinner">
+    <h2 class="section-title reveal">Indore Special & Indian Thali</h2>
+    <div class="food-grid">
+      <div class="food-item">Indori Poha</div><div class="food-item">Jalebi</div><div class="food-item">Dal Bafla</div>
+      <div class="food-item">Sabudana Khichdi</div><div class="food-item">Kachori</div><div class="food-item">Samosa</div>
+      <div class="food-item">Pav Bhaji</div><div class="food-item">Chole Bhature</div><div class="food-item">Rajma Chawal</div>
+      <div class="food-item">Kadhi Chawal</div><div class="food-item">Veg Pulao</div><div class="food-item">Jeera Rice</div>
+      <div class="food-item">Mix Veg</div><div class="food-item">Raita</div><div class="food-item">Papad</div>
+      <div class="food-item">Pickle</div><div class="food-item">Gulab Jamun</div><div class="food-item">Lassi</div>
+    </div>
+  </div>
+
+  <!-- monthly tiffin plans -->
+  <div class="container" id="plans">
+    <h2 class="section-title reveal">Monthly Tiffin Plans</h2>
+    <div class="plan-cards">
+      <div class="plan-card"><span class="plan-price">₹1499</span><h3>1 Time Meal</h3><p>Veg thali · 6 chapati · delivery</p><button class="btn btn-primary">Order</button></div>
+      <div class="plan-card"><span class="plan-price">₹2699</span><h3>2 Time Meal</h3><p>Breakfast + Lunch/Dinner</p><button class="btn btn-primary">Order</button></div>
+      <div class="plan-card"><span class="plan-price">₹1999</span><h3>Veg Basic</h3><p>2 veg, dal, rice, roti</p><button class="btn btn-primary">Order</button></div>
+      <div class="plan-card"><span class="plan-price">₹3299</span><h3>Veg Premium</h3><p>3 sabji, paneer, dessert</p><button class="btn btn-primary">Order</button></div>
+      <div class="plan-card"><span class="plan-price">₹3799</span><h3>Special Diet</h3><p>Low oil, high protein</p><button class="btn btn-primary">Order</button></div>
+    </div>
+  </div>
+
+  <!-- reviews slider -->
+  <div class="container" id="reviews">
+    <h2 class="section-title reveal">Customer Reviews</h2>
+    <div class="slider-container">
+      <div class="slider-track" id="sliderTrack">
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Best tiffin in Vijay Nagar!" – Rohit Sharma</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Ghar jaisa khana, Palasia" – Pooja Verma</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"Very hygienic, Rajendra Nagar" – Amit Jain</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Indori taste, Bhawarkua" – Neha Dubey</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"On time delivery, great staff" – Suresh Patidar</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Best Dal Bafla in Indore" – Geeta Yadav</p></div>
+      </div>
+      <button class="slider-btn prev" id="prevSlide">❮</button>
+      <button class="slider-btn next" id="nextSlide">❯</button>
+    </div>
+  </div>
+
+  <!-- best chef -->
+  <div class="container" id="chef">
+    <h2 class="section-title reveal">Our Master Chef</h2>
+    <div class="chef-section reveal">
+      <div class="chef-img"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=300&h=300&fit=crop" alt="Chef Lakhan Ji"></div>
+      <div class="chef-bio"><h2>Lakhan Ji</h2><p>⭐ 15+ years experience | Specialist in Indori & North Indian food</p><p>“Recipes passed from generations, pure ghee and love.” Awarded 'Best Home Chef Indore' 2023.</p><i class="fas fa-award fa-2x" style="color: #b8862c;"></i> <i class="fas fa-medal fa-2x" style="color: #ad7c4b;"></i></div>
+    </div>
+  </div>
+
+  <!-- services -->
+  <div class="container" id="services">
+    <h2 class="section-title reveal">Our Services</h2>
+    <div class="category-grid">
+      <div class="cat-card"><i class="fas fa-home"></i><br>Home Delivery</div>
+      <div class="cat-card"><i class="fas fa-leaf"></i><br>Fresh & Hygienic</div>
+      <div class="cat-card"><i class="fas fa-fire"></i><br>Garma Garam</div>
+      <div class="cat-card"><i class="fas fa-rupee-sign"></i><br>Affordable</div>
+      <div class="cat-card"><i class="fas fa-clipboard-list"></i><br>Custom Plans</div>
+      <div class="cat-card"><i class="fas fa-people-group"></i><br>Bulk Orders</div>
+      <div class="cat-card"><i class="fas fa-birthday-cake"></i><br>Party Orders</div>
+      <div class="cat-card"><i class="fas fa-briefcase"></i><br>Corporate Tiffin</div>
+    </div>
+  </div>
+
+  <!-- motivational quotes -->
+  <div class="container" style="text-align:center; margin: 60px auto;">
+    <h2 class="section-title reveal">Food for Soul</h2>
+    <div class="food-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px,1fr));">
+      <div class="food-item">🍛 “Khana sirf pet nahi, dil bhi bharta hai.”</div>
+      <div class="food-item">🥘 “Ghar jaisa swad har roz.”</div>
+      <div class="food-item">🥗 “Healthy food, happy mood.”</div>
+      <div class="food-item">🍲 “Swad bhi, sehat bhi.”</div>
+    </div>
+  </div>
+
+  <!-- contact section -->
+  <div class="container" id="contact">
+    <h2 class="section-title reveal">Contact Us</h2>
+    <div class="contact-row reveal">
+      <div class="contact-info"><i class="fas fa-map-marker-alt"></i> Indore, MP <br> <i class="fas fa-phone"></i> +91 98765 43210 <br> <i class="fas fa-envelope"></i> taste@ramlakhan.in <br> <div class="social-icons"><i class="fab fa-facebook"></i> <i class="fab fa-instagram"></i> <i class="fab fa-whatsapp"></i></div></div>
+      <div class="contact-form"><form><div class="form-group"><input type="text" placeholder="Your Name"></div><div class="form-group"><input type="tel" placeholder="Phone"></div><div class="form-group"><textarea rows="3" placeholder="Message..."></textarea></div><button class="btn btn-primary">Send</button></form></div>
+    </div>
+    <div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117925.216382832!2d75.8577258!3d22.7195812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fcad1b410ddb%3A0x96ec4da356240f4!2sIndore%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1688998765432" width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy"></iframe></div>
+  </div>
+
+  <!-- floating buttons -->
+  <a href="tel:+919876543210" class="float-call"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/919876543210" class="float-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div><h4>About Us</h4><p>Ram & Lakhan Tiffin Center - serving since 2008. #AapkaBharoshaHamaraSwad</p></div>
+      <div><h4>Quick Links</h4><ul style="list-style:none;"><li>Home</li><li>Menu</li><li>Monthly Plans</li></ul></div>
+      <div><h4>Opening Hours</h4><p>7 AM – 10 PM</p><p>All days</p></div>
+      <div><h4>Social</h4><i class="fab fa-facebook fa-2x"></i> <i class="fab fa-instagram fa-2x"></i></div>
+    </div>
+    <div class="back-to-top"><a href="#"><i class="fas fa-arrow-up"></i></a></div>
+    <p style="text-align:center; margin-top:30px;">© Ram & Lakhan Tiffin Center – Indore. pure taste since generations</p>
+  </footer>
+
+  <!-- scroll reveal + typing + slider -->
+  <script>
+    (function() {
+      // typing effect
+      const phrases = ["Indori Poha & Jalebi", "Garma Garam Thali", "Dal Bafla with Ghee"];
+      let i = 0, j = 0, currentPhrase = [], isDeleting = false;
+      const typeEl = document.getElementById('typing');
+      function type() {
+        if (!typeEl) return;
+        if (i < phrases.length) {
+          if (!isDeleting && j <= phrases[i].length) {
+            currentPhrase = phrases[i].substring(0, j);
+            typeEl.innerHTML = `<span style="border-right: 2px solid #ffd966;">${currentPhrase}</span>`;
+            j++;
+          }
+          if (isDeleting && j <= phrases[i].length) {
+            currentPhrase = phrases[i].substring(0, j-1);
+            typeEl.innerHTML = `<span style="border-right: 2px solid #ffd966;">${currentPhrase}</span>`;
+            j--;
+          }
+          if (j == phrases[i].length) { isDeleting = true; setTimeout(type, 2000); }
+          if (j == 0) { isDeleting = false; i = (i + 1) % phrases.length; }
+        }
+        setTimeout(type, isDeleting ? 80 : 150);
+      }
+      type();
+
+      // scroll reveal (intersection observer)
+      const reveals = document.querySelectorAll('.reveal, .reveal-zoom');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+      reveals.forEach(el => observer.observe(el));
+
+      // simple slider for reviews
+      const track = document.getElementById('sliderTrack');
+      if (track) {
+        const prev = document.getElementById('prevSlide');
+        const next = document.getElementById('nextSlide');
+        let index = 0;
+        const cards = document.querySelectorAll('.review-card');
+        const total = cards.length;
+        const updateSlide = () => { track.style.transform = `translateX(-${index * 100}%)`; };
+        next.addEventListener('click', () => { index = (index + 1) % total; updateSlide(); });
+        prev.addEventListener('click', () => { index = (index - 1 + total) % total; updateSlide(); });
+        setInterval(() => { index = (index + 1) % total; updateSlide(); }, 5000);
+      }
+
+      // hamburger close after click (optional)
+      const menuLinks = document.querySelectorAll('.nav-menu a');
+      const checkbox = document.getElementById('menu-toggle');
+      menuLinks.forEach(link => link.addEventListener('click', () => { if (checkbox) checkbox.checked = false; }));
+    })();
+  </script>
+</body>
+</html>
